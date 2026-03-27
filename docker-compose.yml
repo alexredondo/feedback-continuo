@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  feedback:
+    build: .
+    container_name: feedback-continuo
+    restart: unless-stopped          # se reinicia si crashea, se detiene con "docker compose down"
+
+    # Variables de entorno desde el archivo .env (nunca se sube a git)
+    env_file:
+      - .env
+
+    volumes:
+      # Sesión de Telethon: persiste entre reinicios del contenedor
+      - ./feedback_session.session:/app/feedback_session.session
+
+      # Credenciales de Firebase (NO hornear en la imagen)
+      - ./serviceAccountKey.json:/app/serviceAccountKey.json:ro
+
+      # Logs persistentes en el host
+      - ./logs:/app/logs
+
+    # Mostrar logs en tiempo real con: docker compose logs -f
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"

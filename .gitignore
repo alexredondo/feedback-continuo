@@ -1,0 +1,18 @@
+# ── Secretos y sesiones ─────────────────────────────────────
+.env
+serviceAccountKey.json
+*.session
+*.session-journal
+
+# ── Logs ────────────────────────────────────────────────────
+logs/
+
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# ── Docker ──────────────────────────────────────────────────
+# (el Dockerfile y compose SÍ se suben, los secretos NO)

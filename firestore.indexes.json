@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "familias",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "fecha_ultimo_feedback", "order": "ASCENDING" },
+        { "fieldPath": "estado_encuesta", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "familias",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "telegram_id", "order": "ASCENDING" },
+        { "fieldPath": "estado_encuesta", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

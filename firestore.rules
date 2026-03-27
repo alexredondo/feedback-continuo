@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Solo el backend (Admin SDK) tiene acceso.
+    // Desde el cliente nunca se accede directamente.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
