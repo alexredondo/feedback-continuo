@@ -1,0 +1,6 @@
+venv/
+.env
+feedback_session.session
+envios.log
+__pycache__/
+*.pyc
